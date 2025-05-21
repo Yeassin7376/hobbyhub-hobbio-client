@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router';
+import { AuthContext } from '../Context/AuthContext';
 
 const SignUp = () => {
+
+    const {createUser} = use(AuthContext);
+
 
     const handleSignUp = (e) => {
         e.preventDefault();
@@ -13,6 +17,15 @@ const SignUp = () => {
         const password = form.password.value;
 
         console.log(name, email, password, photo);
+
+        createUser(email, password)
+            .then((result) => {
+                console.log(result);
+                
+            }).catch((err) => {
+                console.log(err);
+                
+            });
         
     }
 
