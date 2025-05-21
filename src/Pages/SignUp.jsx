@@ -57,7 +57,7 @@ const SignUp = () => {
                         name="password"
                         required
                         placeholder="Password"
-                        minlength="6"
+                        minLength="6"
                         pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
                         title="Must be more than 6 characters, including lowercase letter, uppercase letter"
                     />
