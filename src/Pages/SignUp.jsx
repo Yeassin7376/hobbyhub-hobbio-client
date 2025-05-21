@@ -21,7 +21,7 @@ const SignUp = () => {
         createUser(email, password)
             .then((result) => {
                 console.log(result);
-                
+                alert('user created successful')
             }).catch((err) => {
                 console.log(err);
                 
@@ -83,7 +83,7 @@ const SignUp = () => {
                     </p>
 
                 <button type='submit' className="btn btn-neutral mt-4">Signup</button>
-                <p className='mt-2 mb-3'>Already have an account? Please <Link to='/signup' className='text-blue-500 underline'>Signin</Link></p>
+                <p className='mt-2 mb-3'>Already have an account? Please <Link to='/signin' className='text-blue-500 underline'>Signin</Link></p>
                 
                 </form>
                 {/* Google */}
