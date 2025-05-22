@@ -1,10 +1,11 @@
 import React, { use } from 'react';
 import { Link } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
+import toast from 'react-hot-toast';
 
 const SignUp = () => {
 
-    const {createUser} = use(AuthContext);
+    const {createUser, updateUser, setUser} = use(AuthContext);
 
 
     const handleSignUp = (e) => {
@@ -20,10 +21,20 @@ const SignUp = () => {
 
         createUser(email, password)
             .then((result) => {
-                console.log(result);
-                alert('user created successful')
+                
+                const user = result.user;
+                console.log(user);
+                
+                updateUser({displayName:name, photoURL:photo})
+                    .then(() => {
+                        setUser({...user, displayName:name, photoURL:photo})
+                        toast.success('user created successful')
+                    }).catch((err) => {
+                        toast.error(err.code)
+                    });
+
             }).catch((err) => {
-                console.log(err);
+                toast.error(err.code)
                 
             });
         

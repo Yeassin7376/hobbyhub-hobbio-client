@@ -4,6 +4,8 @@ import { AuthContext } from "../Context/AuthContext";
 
 const Navbar = () => {
   const { user, userSignOut } = use(AuthContext);
+  console.log(user);
+  
 
   const handleSignOut = () => {
     userSignOut()
@@ -20,6 +22,9 @@ const Navbar = () => {
     <>
       <li>
         <NavLink to="/">Home</NavLink>
+      </li>
+      <li>
+        <NavLink to="/createGroup">Create Group</NavLink>
       </li>
     </>
   );
@@ -57,10 +62,11 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
-      <div className="navbar-end">
+      <div className="navbar-end space-y-2">
         {
-          user && <p>{user?.email}</p>
+          user && <img className="w-14 h-14 rounded-full" title={user.displayName} src={user.photoURL} alt="" />
         }
+        
         {user ? (
           <button onClick={handleSignOut} className="btn">
             Logout
