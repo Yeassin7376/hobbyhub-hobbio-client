@@ -5,6 +5,32 @@ const CreateGroup = () => {
 
     const { user } = use(AuthContext);
 
+    const handleCreateGroup = (e) =>{
+        e.preventDefault();
+
+        const form = e.target;
+        const formData =new FormData(form);
+        const groupData = Object.fromEntries(formData.entries())
+        console.log(groupData);
+
+        fetch('http://localhost:3000/groups', {
+            method:"POST",
+            headers:{
+                "content-type":"application/json"
+            },
+            body: JSON.stringify(groupData)
+        })
+            .then(res => res.json())
+            .then(data =>{
+                console.log(data);
+                
+            })
+        
+    }
+
+    if (!user) {
+        return <p>loading.....</p>
+    }
 
   return (
     <div className="p-4">
@@ -12,16 +38,16 @@ const CreateGroup = () => {
             <h1 className="text-6xl text-center my-5">Create Group</h1>
         </div>
 
-      <form >
+      <form onSubmit={handleCreateGroup}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                 <label className="label">User Name</label>
-                <input type="text" name="userName" value={user?.displayName} className="input w-full" placeholder="User Name" />
+                <input type="text" name="userName" value={user?.displayName || null} className="input w-full" placeholder="User Name" readOnly/>
             </fieldset>
             
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                 <label className="label">User Email</label>
-                <input type="text" name="userEmail" value={user?.email} className="input w-full" placeholder="User Email" />
+                <input type="text" name="userEmail" value={user?.email || null} className="input w-full" placeholder="User Email" readOnly/>
             </fieldset>
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                 <label className="label">Group Name</label>
