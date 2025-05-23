@@ -26,6 +26,9 @@ const Navbar = () => {
       <li>
         <NavLink to="/createGroup">Create Group</NavLink>
       </li>
+      <li>
+        <NavLink to="/myGroups">My Groups</NavLink>
+      </li>
     </>
   );
 

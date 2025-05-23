@@ -1,5 +1,6 @@
 import React, { use } from "react";
 import { AuthContext } from "../Context/AuthContext";
+import toast from "react-hot-toast";
 
 const CreateGroup = () => {
 
@@ -13,7 +14,7 @@ const CreateGroup = () => {
         const groupData = Object.fromEntries(formData.entries())
         console.log(groupData);
 
-        fetch('http://localhost:3000/groups', {
+        fetch('http://localhost:3000/myGroups', {
             method:"POST",
             headers:{
                 "content-type":"application/json"
@@ -22,6 +23,9 @@ const CreateGroup = () => {
         })
             .then(res => res.json())
             .then(data =>{
+                if (data.insertedId) {
+                    toast.success("group created successful")
+                }
                 console.log(data);
                 
             })
