@@ -24,10 +24,13 @@ const AuthProvider = ({children}) => {
     }
 
     useEffect(()=>{
-        onAuthStateChanged(auth, (currentUser)=>{
+        const unsubscribe = onAuthStateChanged(auth, (currentUser)=>{
             setUser(currentUser)
 
         })
+        return () => {
+            unsubscribe();
+        }
     }, [])
 
     const authValues = {

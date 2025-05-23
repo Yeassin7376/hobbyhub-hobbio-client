@@ -1,10 +1,11 @@
-import React, { use } from "react";
+import React, { use, } from "react";
 import { AuthContext } from "../Context/AuthContext";
 import toast from "react-hot-toast";
 
 const CreateGroup = () => {
 
     const { user } = use(AuthContext);
+
 
     const handleCreateGroup = (e) =>{
         e.preventDefault();
@@ -13,6 +14,7 @@ const CreateGroup = () => {
         const formData =new FormData(form);
         const groupData = Object.fromEntries(formData.entries())
         console.log(groupData);
+        
 
         fetch('http://localhost:3000/myGroups', {
             method:"POST",
@@ -59,7 +61,7 @@ const CreateGroup = () => {
             </fieldset>
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                 <label className="label">Hobby Category</label>
-                <select defaultValue="Pick a color" className="select w-full">
+                <select defaultValue="Pick a color" name="category" className="select w-full">
                     <option disabled={true}>Pick Category</option>
                     <option>Drawing & Painting</option>
                     <option>Photography</option>
