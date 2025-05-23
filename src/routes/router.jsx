@@ -6,6 +6,9 @@ import SignUp from "../Pages/SignUp";
 import CreateGroup from "../Pages/CreateGroup";
 import MyGroups from "../Pages/MyGroups";
 import PrivateRouter from "../Context/PrivateRouter";
+import Loading from "../Components/Loading";
+
+
 
 const router = createBrowserRouter([
     {
@@ -32,10 +35,9 @@ const router = createBrowserRouter([
             },
             {
                 path:'myGroups',
-                loader:()=> fetch('http://localhost:3000/myGroups'),
                 element: <PrivateRouter>
                     <MyGroups></MyGroups>
-                </PrivateRouter>
+                </PrivateRouter>,
             }
             
         ]

@@ -1,12 +1,28 @@
-import React from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { FaRegEdit } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
 import { useLoaderData } from 'react-router';
+import { AuthContext } from '../Context/AuthContext';
+
 
 const MyGroups = () => {
 
-    const groups = useLoaderData();
-    console.log(groups);
+    const {user} = use(AuthContext)
+    const [groups, setGroups] = useState([])
+console.log(user.email);
+
+    useEffect(()=>{
+        fetch(`http://localhost:3000/groups/${user.email}`)
+            .then(res => res.json())
+            .then(data => {
+                console.log(data);
+                setGroups(data)
+            })
+    }, [user.email])
+
+
+    // const groups = useLoaderData();
+    // console.log(groups);
     
 
     return (

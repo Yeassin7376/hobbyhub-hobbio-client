@@ -16,7 +16,7 @@ const CreateGroup = () => {
         console.log(groupData);
         
 
-        fetch('http://localhost:3000/myGroups', {
+        fetch('http://localhost:3000/groups', {
             method:"POST",
             headers:{
                 "content-type":"application/json"
