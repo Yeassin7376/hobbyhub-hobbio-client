@@ -1,28 +1,27 @@
 import React, { use, useEffect, useState } from 'react';
 import { FaRegEdit } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
-import { useLoaderData } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
+import { useNavigate } from 'react-router';
 
 
 const MyGroups = () => {
 
     const {user} = use(AuthContext)
     const [groups, setGroups] = useState([])
-console.log(user.email);
+    // console.log(user.email);
+
+       const navigate = useNavigate();
 
     useEffect(()=>{
         fetch(`http://localhost:3000/groups/${user.email}`)
             .then(res => res.json())
             .then(data => {
-                console.log(data);
+                // console.log(data);
                 setGroups(data)
             })
     }, [user.email])
 
-
-    // const groups = useLoaderData();
-    // console.log(groups);
     
 
     return (
@@ -58,7 +57,7 @@ console.log(user.email);
                         </div>
                         <div>
                             <div className="font-bold">{group.groupName}</div>
-                            <div className="text-sm opacity-50">United States</div>
+                            <div className="text-sm opacity-50">{group.description}</div>
                         </div>
                         </div>
                     </td>
@@ -69,7 +68,7 @@ console.log(user.email);
                     <td>{group.maxMembers}</td>
                     <td>{group.date}</td>
                     <th>
-                        <button className="btn btn-ghost btn-xs"><FaRegEdit size={20} /></button>
+                        <button onClick={()=>{ navigate(`/updateGroup/${group._id}`)}} className="btn btn-ghost btn-xs"><FaRegEdit size={20} /></button>
                     </th>
                     <th>
                         <button className="btn btn-ghost btn-xs"><MdDelete size={20} /></button>

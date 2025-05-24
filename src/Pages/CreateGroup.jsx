@@ -1,6 +1,7 @@
 import React, { use, } from "react";
 import { AuthContext } from "../Context/AuthContext";
 import toast from "react-hot-toast";
+import Loading from "../Components/Loading";
 
 const CreateGroup = () => {
 
@@ -35,7 +36,7 @@ const CreateGroup = () => {
     }
 
     if (!user) {
-        return <p>loading.....</p>
+        return <Loading></Loading>
     }
 
   return (
@@ -61,8 +62,8 @@ const CreateGroup = () => {
             </fieldset>
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                 <label className="label">Hobby Category</label>
-                <select defaultValue="Pick a color" name="category" className="select w-full">
-                    <option disabled={true}>Pick Category</option>
+                <select defaultValue="" name="category" className="select w-full">
+                    <option value="" disabled={true}>Pick Category</option>
                     <option>Drawing & Painting</option>
                     <option>Photography</option>
                     <option>Video Gaming</option>
