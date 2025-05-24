@@ -8,9 +8,10 @@ const AllGroups = () => {
   const navigate = useNavigate();
 
   return (
-    <div>
+    <div className="my-12 md:my-16">
+      <h1 className="text-center mb-8 text-2xl md:text-4xl font-bold">All Groups</h1>
       <div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto border border-gray-200 rounded-3xl p-5">
           <table className="table">
             {/* head */}
             <thead>

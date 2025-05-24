@@ -33,7 +33,7 @@ const router = createBrowserRouter([
             },
             {
                 path:'groups',
-                loader: ()=> fetch('http://localhost:3000/groups'),
+                loader: ()=> fetch('https://b11a10-hobbyhub-server.vercel.app/groups'),
                 element:<AllGroups></AllGroups>,
                 hydrateFallbackElement: <Loading></Loading>
             },
@@ -51,7 +51,7 @@ const router = createBrowserRouter([
             },
             {
                 path: 'updateGroup/:id',
-                loader:({params})=> fetch(`http://localhost:3000/group/${params.id}`),
+                loader:({params})=> fetch(`https://b11a10-hobbyhub-server.vercel.app/group/${params.id}`),
                 element: <PrivateRouter>
                     <UpdateGroup></UpdateGroup>
                 </PrivateRouter>,
@@ -59,7 +59,7 @@ const router = createBrowserRouter([
             },
             {
                 path: 'group/:id',
-                loader: ({params}) => fetch(`http://localhost:3000/group/${params.id}`),
+                loader: ({params}) => fetch(`https://b11a10-hobbyhub-server.vercel.app/group/${params.id}`),
                 element: <PrivateRouter>
                     <GroupDetails></GroupDetails>
                 </PrivateRouter>,

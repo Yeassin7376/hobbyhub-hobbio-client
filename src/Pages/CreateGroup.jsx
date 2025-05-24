@@ -17,7 +17,7 @@ const CreateGroup = () => {
         console.log(groupData);
         
 
-        fetch('http://localhost:3000/groups', {
+        fetch('https://b11a10-hobbyhub-server.vercel.app/groups', {
             method:"POST",
             headers:{
                 "content-type":"application/json"
@@ -28,6 +28,7 @@ const CreateGroup = () => {
             .then(data =>{
                 if (data.insertedId) {
                     toast.success("group created successful")
+                    form.reset()
                 }
                 console.log(data);
                 

@@ -2,7 +2,7 @@ import React, { use, useEffect, useState } from 'react';
 import { FaRegEdit } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
 import { AuthContext } from '../Context/AuthContext';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 
 const MyGroups = () => {
@@ -14,16 +14,14 @@ const MyGroups = () => {
        const navigate = useNavigate();
 
     useEffect(()=>{
-        fetch(`http://localhost:3000/groups/${user.email}`)
+        fetch(`https://b11a10-hobbyhub-server.vercel.app/groups/${user.email}`)
             .then(res => res.json())
             .then(data => {
                 // console.log(data);
                 setGroups(data)
             })
     }, [user.email])
-
     
-
     return (
         <div>
 

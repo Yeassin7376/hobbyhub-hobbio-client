@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { useLoaderData, useParams } from 'react-router';
+import {  useLoaderData, useNavigate, useParams } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import toast from 'react-hot-toast';
 
@@ -9,7 +9,7 @@ const UpdateGroup = () => {
     console.log(id);
     const { _id, groupName, category, description, meetingLocation, maxMembers, date, image } = useLoaderData()
 
-
+    const navigate = useNavigate();
     const {user} = useContext(AuthContext)
     
 
@@ -21,7 +21,7 @@ const UpdateGroup = () => {
         console.log(updateGroupData);
         
 
-        fetch(`http://localhost:3000/group/${_id}`, {
+        fetch(`https://b11a10-hobbyhub-server.vercel.app/group/${_id}`, {
             method: "PUT",
             headers: {
                 "content-type" : "application/json"
@@ -32,6 +32,7 @@ const UpdateGroup = () => {
             .then(data =>{
                 if (data.modifiedCount) {
                     toast.success("Group updated successfully")
+                    navigate('/myGroups')
                 }
                 
             })

@@ -37,10 +37,10 @@ const Navbar = () => {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div className="navbar bg-base-100 shadow-sm md:px-5">
       <div className="navbar-start">
         <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+          <div tabIndex={0} role="button" className="btn btn-ghost p-0 lg:hidden">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-5 w-5"
@@ -59,12 +59,12 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 shadow"
           >
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">daisyUI</a>
+        <Link to='/' className="btn btn-ghost text-xl p-0 rounded-full"><img className="w-14 md:w-20 h-14 md:h-20 rounded-full" src="https://i.ibb.co/mVvzm9BW/Chat-GPT-Image-May-21-2025-10-36-34-PM.png" alt="" /></Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">{links}</ul>
@@ -72,7 +72,7 @@ const Navbar = () => {
       <div className="navbar-end space-y-2">
         {user && (
           <img
-            className="w-14 h-14 rounded-full"
+            className="w-10 h-10 md:w-14 md:h-14 rounded-full"
             title={user.displayName}
             src={user.photoURL}
             alt=""
