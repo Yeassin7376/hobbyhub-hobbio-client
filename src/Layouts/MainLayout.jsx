@@ -10,7 +10,7 @@ const MainLayout = () => {
                 <Navbar></Navbar>
             </header>
 
-            <main className='min-h-screen w-11/12 mx-auto'>
+            <main className='min-h-[calc(100vh-304px)] w-11/12 mx-auto'>
                 <Outlet></Outlet>
             </main>
 

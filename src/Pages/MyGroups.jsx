@@ -33,7 +33,7 @@ const MyGroups = () => {
     <thead>
       <tr>
         <th>Name</th>
-        <th>Category</th>
+        <th>Hobby</th>
         <th>Meeting Location</th>
         <th>Max Members</th>
         <th>Date </th>

@@ -1,9 +1,11 @@
 import React from "react";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 
 const AllGroups = () => {
   const groups = useLoaderData();
   console.log(groups);
+
+  const navigate = useNavigate();
 
   return (
     <div>
@@ -14,7 +16,7 @@ const AllGroups = () => {
             <thead>
               <tr>
                 <th>Name</th>
-                <th>Category</th>
+                <th>Hobby</th>
                 <th>Date</th>
                 <th></th>
               </tr>
@@ -23,7 +25,7 @@ const AllGroups = () => {
              
               {
                 groups.map(group =>
-                    <tr>
+                    <tr key={group._id}>
                 <td>
                   <div className="flex items-center gap-3">
                     <div className="avatar">
@@ -47,7 +49,7 @@ const AllGroups = () => {
                 </td>
                 <td>{group.date}</td>
                 <th>
-                  <button className="btn btn-ghost btn-xs">See more</button>
+                  <button onClick={()=> navigate(`/group/${group._id}`)} className="btn btn-ghost btn-xs">See more</button>
                 </th>
               </tr>
                 )

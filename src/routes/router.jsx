@@ -9,6 +9,8 @@ import PrivateRouter from "../Context/PrivateRouter";
 import Loading from "../Components/Loading";
 import UpdateGroup from "../Pages/UpdateGroup";
 import AllGroups from "../Pages/AllGroups";
+import GroupDetails from "../Pages/GroupDetails";
+import ErrorPage from "../Pages/ErrorPage";
 
 
 
@@ -54,6 +56,19 @@ const router = createBrowserRouter([
                     <UpdateGroup></UpdateGroup>
                 </PrivateRouter>,
                 hydrateFallbackElement: <Loading></Loading>
+            },
+            {
+                path: 'group/:id',
+                loader: ({params}) => fetch(`http://localhost:3000/group/${params.id}`),
+                element: <PrivateRouter>
+                    <GroupDetails></GroupDetails>
+                </PrivateRouter>,
+                hydrateFallbackElement:<Loading></Loading>
+            },
+            {
+                path: '*',
+                Component: ErrorPage,
+                
             }
             
         ]
