@@ -5,16 +5,15 @@ import { AuthContext } from "../Context/AuthContext";
 const Navbar = () => {
   const { user, userSignOut } = use(AuthContext);
   // console.log(user);
-  
 
   const handleSignOut = () => {
     userSignOut()
       .then((result) => {
         console.log(result);
-        alert('user logged out')
-      }).catch((err) => {
+        alert("user logged out");
+      })
+      .catch((err) => {
         console.log(err);
-        
       });
   };
 
@@ -24,11 +23,16 @@ const Navbar = () => {
         <NavLink to="/">Home</NavLink>
       </li>
       <li>
-        <NavLink to="/createGroup">Create Group</NavLink>
+        <NavLink to="/groups">All Groups</NavLink>
       </li>
       <li>
-        <NavLink to="/myGroups">My Groups</NavLink>
+        <NavLink to="/createGroup">Create Group</NavLink>
       </li>
+      {user?.email && (
+        <li>
+          <NavLink to="/myGroups">My Groups</NavLink>
+        </li>
+      )}
     </>
   );
 
@@ -66,10 +70,15 @@ const Navbar = () => {
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end space-y-2">
-        {
-          user && <img className="w-14 h-14 rounded-full" title={user.displayName} src={user.photoURL} alt="" />
-        }
-        
+        {user && (
+          <img
+            className="w-14 h-14 rounded-full"
+            title={user.displayName}
+            src={user.photoURL}
+            alt=""
+          />
+        )}
+
         {user ? (
           <button onClick={handleSignOut} className="btn">
             Logout

@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
+import toast from 'react-hot-toast';
 
 const UpdateGroup = () => {
 
@@ -29,7 +30,9 @@ const UpdateGroup = () => {
         })
             .then(res => res.json())
             .then(data =>{
-                console.log(data);
+                if (data.modifiedCount) {
+                    toast.success("Group updated successfully")
+                }
                 
             })
 
