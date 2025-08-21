@@ -6,7 +6,7 @@ import Footer from '../Components/Footer';
 const MainLayout = () => {
     return (
         <div>
-            <header>
+            <header className='sticky top-0 z-50 bg-red-100'>
                 <Navbar></Navbar>
             </header>
 

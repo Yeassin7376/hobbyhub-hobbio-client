@@ -17,16 +17,19 @@ const BannerSlider = () => {
       };
 
     return (
-        <div className="slider-container my-12 md:my-20 p-5 md:p-10 border border-gray-300 rounded-2xl">
+        <div className="slider-container">
             <Slider {...settings}>
                 <div>
-                    <img className='w-full h-96 object-cover' src="https://i.ibb.co/fzD7vpdM/download-1.jpg" alt="" />
+                    <img className='w-full max-h-[500px] object-cover' src="https://i.ibb.co.com/jk825LDs/pexels-belle-co-99483-1000445.jpg" alt="" />
                 </div>
                 <div>
-                    <img className='w-full h-96 object-cover' src="https://i.ibb.co/G37qBQqV/download-2.jpg" alt="" />
+                    <img className='w-full max-h-[500px] object-cover' src="https://i.ibb.co.com/CpqftC3w/pexels-fauxels-3184396.jpg" alt="" />
                 </div>
                 <div>
-                    <img className='w-full h-96 object-cover' src="https://i.ibb.co/4gmZCF9k/download-3.jpg" alt="" />
+                    <img className='w-full max-h-[500px] object-cover' src="https://i.ibb.co.com/jk825LDs/pexels-belle-co-99483-1000445.jpg" alt="" />
+                </div>
+                <div>
+                    <img className='w-full max-h-[500px] object-cover object-top' src="https://i.ibb.co.com/9mtT7c5G/pexels-elevate-1267321.jpg" alt="" />
                 </div>
             </Slider>
         </div>

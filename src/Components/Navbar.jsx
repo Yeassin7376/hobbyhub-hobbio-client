@@ -37,7 +37,7 @@ const Navbar = () => {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-sm md:px-5">
+    <div className="flex items-center min-h-14 w-11/12 mx-auto">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost p-0 lg:hidden">
@@ -64,10 +64,10 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <Link to='/' className="btn btn-ghost text-xl p-0 rounded-full"><img className="w-14 md:w-20 h-14 md:h-20 rounded-full" src="https://i.ibb.co/mVvzm9BW/Chat-GPT-Image-May-21-2025-10-36-34-PM.png" alt="" /></Link>
+        <Link to='/' className="btn btn-ghost text-xl p-0 rounded-full"><img className="w-10 md:w-16 h-10 md:h-16 rounded-full" src="https://i.ibb.co/mVvzm9BW/Chat-GPT-Image-May-21-2025-10-36-34-PM.png" alt="" /></Link>
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">{links}</ul>
+        <ul className="menu menu-horizontal px-1 text-xl ">{links}</ul>
       </div>
       <div className="navbar-end space-y-2">
         {user && (
